@@ -119,6 +119,7 @@ def build_score(game):
     firebirds = "home" if TEAM in game["HomeLongName"] else "visitor"
     opponent = visitor if firebirds == "home" else home
     game_date, start_time = pacific_when(game)
+    flo_id = game.get("FloLiveEventId")
     return {
         "state": game_state(game),
         "home": home,
@@ -133,6 +134,7 @@ def build_score(game):
         "startTime": start_time,
         "gameDate": game_date,
         "statusString": game.get("GameStatusString", ""),
+        "floLiveUrl": f"https://www.flohockey.tv/live/{flo_id}" if flo_id else "",
     }
 
 
