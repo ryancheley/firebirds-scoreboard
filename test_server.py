@@ -50,6 +50,11 @@ assert pa["firebirds"] == "visitor" and pa["atHome"] is False and pa["firebirdsG
 
 assert build_score(None) == {"state": "none"}
 
+# FloHockey watch link from the feed's FloLiveEventId; empty when the feed has none
+assert p["floLiveUrl"] == ""
+flo = build_score({**final, "FloLiveEventId": "256530"})
+assert flo["floLiveUrl"] == "https://www.flohockey.tv/live/256530"
+
 # start time shown in Pacific, not venue-local: 7pm MST (Tucson) -> 6pm PST; date can roll back
 assert build_score(g("Tucson Roadrunners", "Coachella Valley Firebirds", "1", "2026-11-07T19:00:00-07:00"))["startTime"] == "6:00 pm"
 late = build_score(g("Coachella Valley Firebirds", "Laval Rocket", "1", "2026-11-08T00:30:00-05:00"))
